@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet" type="text/css"/>
+    <title>Sign Up</title>
+</head>
+<body >
+    <form>
+		<button class="tulisan_login" onclick="home(event)"/> LOG IN </button>
+		<button class="tulisan_sign_up" onclick="signup(event)"/> SIGN UP </button>
+		
+        <div class="kotak_username_signup">
+            <input type="email"  placeholder="Username / Email ..." required="required"/>
+        </div>
+ 
+        <div class="sudah_punya">
+            <a>Sudah punya sebuah akun?</a>
+        </div>
+       
+        <div class="kotak_password_signup">
+            <input type="password"  placeholder="Kata Sandi ..." required="required"/>
+            <br/>
+        <div class="kotak_password_signup2">
+            <input type="password"  placeholder="Masukkan kembali Sandi ..." required="required"/>
+            <br/>
+        </div>
+        </div>
+        <div class="login_bawah">
+            <a href="login.html">Log In</a>
+        </div>
+        <div class="tombol_login">
+            <input type="submit" value="Sign Up" onclick="login(event)"/>
+        </div>
+    </form>
+    <div class="masuk_akun">
+        <a>MASUK AKUN ANDA.</a>
+    </div>
+    <div class="login_google">
+        <button type="button">Buat Akun Dengan Google</button>
+        <img src="asset/logo_google.jpg">
+    </div>
+    <div class="login_facebook">
+        <button type="button">Buat Akun Dengan Facebook</button>
+        <img src="asset/logo_facebook.jpg">
+    </div>
+    <div class="logo_poltek"></div>
+    <div class="background_login"></div>
+    <div class="line"></div>
+    <div class="persegi"></div>
+    <div class="tulisan_sistem">
+        <a>SISTEM INFORMASI DOMPET AMAL POLIBATAM.</a>
+    </div>
+    <div class="line3"></div>
+    <script>
+        function login(event) {
+
+                // Redirect ke halaman selanjutnya
+                window.location.href = "bantuan.html";
+        }
+        function home(event){
+			window.location.href = "login.html";
+		}
+
+		function signup(event){
+			window.location.href = "signup.html";
+		}
+    </script>
+</body>
+</html>
