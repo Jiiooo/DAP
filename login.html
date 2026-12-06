@@ -1,88 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="style.css" rel="stylesheet" type="text/css"/>
-    <title>Login</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Masuk ke Sistem Informasi Dompet Amal Polibatam.">
+  <meta name="theme-color" content="#006d75">
+  <title>Log in · Dompet Amal Polibatam</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body >
-    <form>
-		<button class="tulisan_login" onclick="home(event)"/> LOG IN </button>
-		<button class="tulisan_sign_up" onclick="signup(event)"/> SIGN UP </button>
-        <div class="kotak_username">
-            <input type="email" id="username" placeholder="Username / Email ..." required="required"/>
+<body>
+  <a class="skip" href="#konten">Lewati ke konten</a>
+  <aside class="side" aria-hidden="true"><div><p>Berbagi kebaikan dari kampus untuk sesama.<small>Politeknik Negeri Batam</small></p></div></aside>
+  <main class="main" id="konten">
+    <div class="wrap">
+      <img class="logo" src="asset/logo_poltek.jpg" alt="Logo Politeknik Negeri Batam" width="315" height="70">
+      <p class="system">Sistem Informasi Dompet Amal Polibatam</p>
+      <h1>Masuk akun Anda</h1>
+      <nav class="tabs" aria-label="Akses akun">
+        <a href="login.html" aria-current="page">Log in</a>
+        <a href="signup.html">Sign up</a>
+      </nav>
+      <p class="notice"><strong>Mode demo.</strong> Situs ini tidak memiliki server; data yang Anda isi tidak dikirim atau disimpan.</p>
+      <div class="social">
+        <button class="btn btn-social" type="button" data-demo="Masuk dengan Google"><img src="asset/logo_google.png" alt="" width="20" height="20">Masuk dengan Google</button>
+        <button class="btn btn-social" type="button" data-demo="Masuk dengan Facebook"><img src="asset/logo_facebook.png" alt="" width="20" height="20">Masuk dengan Facebook</button>
+      </div>
+      <p class="divider">atau gunakan email</p>
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="nama@contoh.com" required aria-describedby="email-err">
+          <p class="error" id="email-err"></p>
         </div>
-        <div class="lupa_username">
-            <a>Lupa username?</a>
+        <div class="field">
+          <label for="password">Kata sandi</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Kata sandi Anda" required aria-describedby="password-err">
+          <p class="error" id="password-err"></p>
         </div>
-        <div class="lupa_katasandi">
-            <a>Lupa kata sandi?</a>
-        </div>
-        <button class="bantuan1" onclick="bantuan(event)"/> Bantuan </button>
-		<button class="bantuan2" onclick="bantuan(event)"/> Bantuan </button>
-        <div class="belum_punya">
-            <a>Belum punya sebuah akun?</a>
-        </div>
-        <div class="kotak_password">
-            <input type="password" id="password" placeholder="Kata Sandi ..." required="required"/>
-            <br/>
-        </div>
-        <div class="signup_bawah">
-            <a href="signup.html">Sign Up</a>
-        </div>
-        <div class="tombol_login">
-            <input type="submit" value="Log in" onclick="login(event)"/>
-        </div>
-    </form>
-    <div class="masuk_akun">
-        <a>Masuk akun anda.</a>
+        <p class="row"><a href="bantuan.html#lupa-username">Lupa username?</a><a href="bantuan.html#lupa-sandi">Lupa kata sandi?</a></p>
+        <button class="btn btn-primary" type="submit">Log in</button>
+        <p class="status" id="status" role="status" hidden></p>
+      </form>
+      <p class="switch">Belum punya akun? <a href="signup.html">Sign up</a> · <a href="bantuan.html">Bantuan</a></p>
     </div>
-    <div class="login_google">
-        <button type="button">Masuk Akun Dengan Google</button>
-        <img src="asset/logo_google.jpg">
-    </div>
-    <div class="login_facebook">
-        <button type="button">Masuk Akun Dengan Facebook</button>
-        <img src="asset/logo_facebook.jpg">
-    </div>
-    <div class="logo_poltek"></div>
-    <div class="background_login"></div>
-    <div class="line"></div>
-    <div class="persegi"></div>
-    <div class="tulisan_sistem">
-        <a>SISTEM INFORMASI DOMPET AMAL POLIBATAM.</a>
-    </div>
-	<div class="line2"></div>
-
-    <script>
-        function login(event) {
-            event.preventDefault(); // Mencegah pengiriman form
-
-            var username = document.getElementById("username").value;
-            var password = document.getElementById("password").value;
-            if (username === "admin@admin.com" && password === "admin") {
-                alert("Login berhasil!");
-
-                // Redirect ke halaman selanjutnya
-                window.location.href = "../Beranda/index.html";
-            } else {
-                alert("Username atau password salah!");
-            }
-        }
-
-		function bantuan(event){
-			window.location.href = "bantuan.html";
-		}
-
-		function home(event){
-			window.location.href = "login.html";
-		}
-
-		function signup(event){
-			window.location.href = "signup.html";
-		}
-    </script>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
