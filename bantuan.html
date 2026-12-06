@@ -1,72 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="style.css" rel="stylesheet" type="text/css"/>
-    <title>Sign Up</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pusat bantuan Sistem Informasi Dompet Amal Polibatam.">
+  <meta name="theme-color" content="#006d75">
+  <title>Bantuan · Dompet Amal Polibatam</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body >
-    <form>
-		<button class="tulisan_login" onclick="home(event)"/> LOG IN </button>
-		<button class="tulisan_sign_up" onclick="signup(event)"/> SIGN UP </button>
-		
-        <div class="kotak_username_signup">
-            <input type="email"  placeholder="Username / Email ..." required="required"/>
-        </div>
- 
-        <div class="sudah_punya">
-            <a>Sudah punya sebuah akun?</a>
-        </div>
-       
-        <div class="kotak_password_signup">
-            <input type="password"  placeholder="Kata Sandi ..." required="required"/>
-            <br/>
-        <div class="kotak_password_signup2">
-            <input type="password"  placeholder="Masukkan kembali Sandi ..." required="required"/>
-            <br/>
-        </div>
-        </div>
-        <div class="login_bawah">
-            <a href="login.html">Log In</a>
-        </div>
-        <div class="tombol_login">
-            <input type="submit" value="Sign Up" onclick="login(event)"/>
-        </div>
-    </form>
-    <div class="pemulihan">
-        <a>MASUK AKUN ANDA.</a>
+<body>
+  <a class="skip" href="#konten">Lewati ke konten</a>
+  <aside class="side" aria-hidden="true"><div><p>Berbagi kebaikan dari kampus untuk sesama.<small>Politeknik Negeri Batam</small></p></div></aside>
+  <main class="main" id="konten">
+    <div class="wrap">
+      <img class="logo" src="asset/logo_poltek.jpg" alt="Logo Politeknik Negeri Batam" width="315" height="70">
+      <p class="system">Sistem Informasi Dompet Amal Polibatam</p>
+      <h1>Bantuan</h1>
+      <nav class="tabs" aria-label="Akses akun">
+        <a href="login.html">Log in</a>
+        <a href="signup.html">Sign up</a>
+      </nav>
+      <p class="notice"><strong>Mode demo.</strong> Situs ini tidak memiliki server; data yang Anda isi tidak dikirim atau disimpan.</p>
+      <section id="lupa-username" aria-labelledby="h-user">
+        <h2 id="h-user">Lupa username</h2>
+        <form id="form" novalidate data-kind="pemulihan">
+          <div class="field">
+            <label for="email">Email terdaftar</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nama@contoh.com" required aria-describedby="email-err">
+            <p class="error" id="email-err"></p>
+          </div>
+          <button class="btn btn-primary" type="submit">Kirim petunjuk pemulihan</button>
+          <p class="status" id="status" role="status" hidden></p>
+        </form>
+      </section>
+      <section id="lupa-sandi" aria-labelledby="h-faq">
+        <h2 id="h-faq">Pertanyaan umum</h2>
+        <details open><summary>Saya lupa kata sandi. Apa yang harus dilakukan?</summary><p>Masukkan email terdaftar pada formulir di atas. Petunjuk pengaturan ulang kata sandi akan dikirim ke email tersebut.</p></details>
+        <details><summary>Apa itu Dompet Amal Polibatam?</summary><p>Sistem informasi untuk mengelola donasi dan kegiatan amal di lingkungan Politeknik Negeri Batam.</p></details>
+        <details><summary>Siapa yang bisa membuat akun?</summary><p>Setiap pengguna dapat mendaftar dengan email melalui halaman Sign up.</p></details>
+      </section>
+      <a class="back" href="login.html">&larr; Kembali ke Log in</a>
     </div>
-    <div class="login_google">
-        <button type="button">Buat Akun Dengan Google</button>
-        <img src="asset/logo_google.jpg">
-    </div>
-    <div class="login_facebook">
-        <button type="button">Buat Akun Dengan Facebook</button>
-        <img src="asset/logo_facebook.jpg">
-    </div>
-    <div class="logo_poltek"></div>
-    <div class="background_login"></div>
-    <div class="line"></div>
-    <div class="persegi"></div>
-    <div class="tulisan_sistem">
-        <a>SISTEM INFORMASI DOMPET AMAL POLIBATAM.</a>
-    </div>
-    <div class="line3"></div>
-    <script>
-        function login(event) {
-
-                // Redirect ke halaman selanjutnya
-                window.location.href = "bantuan.html";
-        }
-        function home(event){
-			window.location.href = "login.html";
-		}
-
-		function signup(event){
-			window.location.href = "signup.html";
-		}
-    </script>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
