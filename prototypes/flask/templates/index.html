@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dompet Amal Polibatam</title>
+</head>
+<body>
+    <h1>Daftar Donatur</h1>
+    <ul>
+        <li>Nama: {{ donatur1.nama }}</li>
+        <li>Email: {{ donatur1.email }}</li>
+        <li>Alamat: {{ donatur1.alamat }}</li>
+        <li>Total Donasi: Rp. {{ donatur1.hitung_total_donasi() }}</li>
+    </ul>
+    
+    <ul>
+        <li>Nama: {{ donatur2.nama }}</li>
+        <li>Email: {{ donatur2.email }}</li>
+        <li>Alamat: {{ donatur2.alamat }}</li>
+        <li>Total Donasi: Rp. {{ donatur2.hitung_total_donasi() }}</li>
+    </ul>
+    
+    <h1>Daftar Donasi</h1>
+    <ul>
+        <li>Donatur: {{ donasi1.donatur.nama }}</li>
+        <li>Jumlah Donasi: Rp. {{ donasi1.jumlah }}</li>
+        <li>Keterangan: {{ donasi1.keterangan }}</li>
+    </ul>
+    
+    <ul>
+        <li>Donatur: {{ donasi2.donatur.nama }}</li>
+        <li>Jumlah Donasi: Rp. {{ donasi2.jumlah }}</li>
+        <li>Keterangan: {{ donasi2.keterangan }}</li>
+    </ul>
+</body>
+</html

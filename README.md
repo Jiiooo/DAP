@@ -39,6 +39,7 @@
 - [Tech stack](#-tech-stack)
 - [Getting started](#-getting-started)
 - [Project structure](#-project-structure)
+- [Project background (PBL 2023)](#-project-background-pbl-2023)
 - [Roadmap and known limitations](#-roadmap-and-known-limitations)
 - [FAQ and troubleshooting](#-faq-and-troubleshooting)
 - [Credits](#-credits)
@@ -193,12 +194,75 @@ bantuan.html      # Help: account recovery + FAQ
 style.css         # All styles (CSS custom properties, responsive)
 script.js         # Client-side validation and demo notices
 asset/            # Campus logo, background photo, Google/Facebook icons
+db/               # Original MariaDB dump (anonymized)
 docs/
 ├── demo.gif      # Animated demo used in this README
-└── screenshots/  # Desktop and mobile screenshots
+├── database.md   # ER diagram and table notes
+├── requirements.md  # Functional and non-functional requirements
+├── design/       # Original ERD and use case diagrams
+└── screenshots/  # Page screenshots and database screenshots
+prototypes/       # Flask, Java console and Spring Boot experiments
 ```
 
 </details>
+
+## 📚 Project background (PBL 2023)
+
+DAP started as a Semester-2 project-based-learning (PBL) assignment at Politeknik Negeri Batam in 2023. The static pages in this repo are the later front end; the original analysis and design materials are kept here too.
+
+### Design artifacts
+
+| Artifact | File |
+|---|---|
+| Entity-relationship diagram (conceptual) | [`docs/design/erd.png`](docs/design/erd.png) |
+| Use case diagram (roles: staff and admin) | [`docs/design/use-case.png`](docs/design/use-case.png) |
+| Functional and non-functional requirements | [`docs/requirements.md`](docs/requirements.md) |
+
+<details>
+<summary>Show the ERD and use case diagrams</summary>
+
+<img src="docs/design/erd.png" alt="Conceptual ERD of DAP with entities Admin, DAP, Transaksi, Laporan_Keuangan, Pengajuan_Bantuan, Kriteria, Setoran and Karyawan" width="720">
+
+<img src="docs/design/use-case.png" alt="Use case diagram: Karyawan and Admin actors, each with use cases behind Login" width="420">
+
+</details>
+
+> [!NOTE]
+> The original Figma design (`DompetAmal - Polibatam.fig`) exists but is not in this repository yet. It will be added after it is imported into Figma.
+
+### Database
+
+[`db/mini_pbl.sql`](db/mini_pbl.sql) is the original MariaDB dump (8 tables, demo data; admin names and emails anonymized). The diagram below is generated from its `CREATE TABLE` and foreign-key statements; details are in [`docs/database.md`](docs/database.md).
+
+```mermaid
+erDiagram
+    ADMIN ||--o{ DAP : "manages"
+    LAPORAN_KEUANGAN ||--o{ DAP : "report"
+    TRANSAKSI ||--o{ DAP : "transaction"
+    PENGAJUAN_BANTUAN ||--o{ DAP : "request"
+    SETORAN ||--o{ DAP : "deposit"
+    SETORAN ||--o{ KARYAWAN : "deposit"
+    PENGAJUAN_BANTUAN ||--o{ KARYAWAN : "request"
+    KRITERIA ||--o{ PENGAJUAN_BANTUAN : "criterion"
+```
+
+Tables in the dump (the relationship labels above are descriptive; the foreign-key names are in `docs/database.md`):
+
+| `kriteria` | `pengajuan_bantuan` |
+|---|---|
+| ![kriteria table in phpMyAdmin](docs/screenshots/db-kriteria.png) | ![pengajuan_bantuan table in phpMyAdmin](docs/screenshots/db-pengajuan-bantuan.png) |
+
+### Prototypes
+
+Early experiments in [`prototypes/`](prototypes). They are small proofs of concept, kept as originally written.
+
+| Prototype | What it is | How to run |
+|---|---|---|
+| [`prototypes/flask`](prototypes/flask) | One page listing two demo donors and donations (Python, Flask) | `pip install flask && python3 app.py`, then open <http://127.0.0.1:5000/> |
+| [`prototypes/java-console`](prototypes/java-console) | Console app that adds a donation to a balance | `javac Main.java DompetAmal.java && java Main` (needs a one-word typo fix first, see its README) |
+| [`prototypes/spring-boot`](prototypes/spring-boot) | Spring Boot + Thymeleaf form for the same idea | Source snippet only; see its README for how to set up a project |
+
+<p align="right"><a href="#top">↑ back to top</a></p>
 
 ## 🗓️ Roadmap and known limitations
 
@@ -209,6 +273,14 @@ docs/
 - [ ] A backend or API for real authentication and account recovery
 - [ ] Working Google and Facebook sign-in (the buttons are placeholders)
 - [ ] Donation and wallet pages (only the access pages exist)
+- [ ] FR-1: record an employee's deposit ([requirements](docs/requirements.md))
+- [ ] FR-2: record a deposit report from an employee
+- [ ] FR-3: update an employee's DAP funds after a deposit
+- [ ] FR-4: show each employee's DAP payment status
+- [ ] FR-5: show income and expense transaction records
+- [ ] NFR-4: security features (authentication, stored data)
+- [ ] Cross-browser testing (NFR-1) and usability testing (NFR-2)
+- [ ] Add the original Figma design file
 - [ ] A hosted demo (for example GitHub Pages)
 
 <p align="right"><a href="#top">↑ back to top</a></p>
