@@ -227,8 +227,42 @@ DAP started as a Semester-2 project-based-learning (PBL) assignment at Politekni
 
 </details>
 
+### Original Figma design (March 2023)
+
+The full high-fidelity design from the PBL: 29 desktop frames (1400 px wide) exported from the original Figma file `DompetAmal - Polibatam.fig`. All frames are in [`docs/design/figma/`](docs/design/figma).
+
+| Welcome | Log in | Sign up |
+|:---:|:---:|:---:|
+| <img src="docs/design/figma/01-welcome.jpg" alt="Welcome screen: Selamat datang di Dompet Amal" width="260"> | <img src="docs/design/figma/10-log-in.jpg" alt="Log in card over the Polibatam campus photo" width="260"> | <img src="docs/design/figma/02-sign-up.jpg" alt="Sign up card over the Polibatam campus photo" width="260"> |
+
+| Home | Assistance criteria | Request form |
+|:---:|:---:|:---:|
+| <img src="docs/design/figma/11-home.jpg" alt="Home page with service cards, quote and footer" width="260"> | <img src="docs/design/figma/14-criteria.jpg" alt="Kriteria Bantuan table page" width="260"> | <img src="docs/design/figma/17-request-form.jpg" alt="Form Pengajuan page" width="260"> |
+
+| My requests | Reports | Profile |
+|:---:|:---:|:---:|
+| <img src="docs/design/figma/16-my-requests.jpg" alt="Data Pengajuan Anda table page" width="260"> | <img src="docs/design/figma/15-reports.jpg" alt="Laporan and Riwayat Laporan page" width="260"> | <img src="docs/design/figma/13-profile.jpg" alt="Profil page" width="260"> |
+
+<details>
+<summary>All 29 frames (including variants)</summary>
+
+| # | Frame | File |
+|---|---|---|
+| 1 | Welcome | [`01-welcome.jpg`](docs/design/figma/01-welcome.jpg) |
+| 2–5 | Sign up (default + 3 states) | [`02-sign-up.jpg`](docs/design/figma/02-sign-up.jpg), [`05-sign-up-v1.jpg`](docs/design/figma/05-sign-up-v1.jpg), [`04-sign-up-v2.jpg`](docs/design/figma/04-sign-up-v2.jpg), [`03-sign-up-v3.jpg`](docs/design/figma/03-sign-up-v3.jpg) |
+| 6–10 | Log in (default + 4 states) | [`10-log-in.jpg`](docs/design/figma/10-log-in.jpg), [`09-log-in-v1.jpg`](docs/design/figma/09-log-in-v1.jpg), [`08-log-in-v2.jpg`](docs/design/figma/08-log-in-v2.jpg), [`07-log-in-v3.jpg`](docs/design/figma/07-log-in-v3.jpg), [`06-log-in-v4.jpg`](docs/design/figma/06-log-in-v4.jpg) |
+| 11, 18, 20–25 | Home (8 variants, different featured photo) | [`11-home.jpg`](docs/design/figma/11-home.jpg), [`18-home-v2.jpg`](docs/design/figma/18-home-v2.jpg), [`20-home-v3.jpg`](docs/design/figma/20-home-v3.jpg) … [`25-home-v8.jpg`](docs/design/figma/25-home-v8.jpg) |
+| 12 | Goodbye (after log out) | [`12-goodbye.jpg`](docs/design/figma/12-goodbye.jpg) |
+| 13, 26 | Profile | [`13-profile.jpg`](docs/design/figma/13-profile.jpg), [`26-profile-v2.jpg`](docs/design/figma/26-profile-v2.jpg) |
+| 14, 19 | Assistance criteria | [`14-criteria.jpg`](docs/design/figma/14-criteria.jpg), [`19-criteria-v2.jpg`](docs/design/figma/19-criteria-v2.jpg) |
+| 15, 27 | Reports | [`15-reports.jpg`](docs/design/figma/15-reports.jpg), [`27-reports-v2.jpg`](docs/design/figma/27-reports-v2.jpg) |
+| 16, 28 | My requests | [`16-my-requests.jpg`](docs/design/figma/16-my-requests.jpg), [`28-my-requests-v2.jpg`](docs/design/figma/28-my-requests-v2.jpg) |
+| 17, 29 | Request form | [`17-request-form.jpg`](docs/design/figma/17-request-form.jpg), [`29-request-form-v2.jpg`](docs/design/figma/29-request-form-v2.jpg) |
+
+</details>
+
 > [!NOTE]
-> The original Figma design (`DompetAmal - Polibatam.fig`) exists but is not in this repository yet. It will be added after it is imported into Figma.
+> The current static pages only implement the access part of this design (log in, sign up, help). The home, criteria, request, report and profile screens above are design-only for now; see the roadmap.
 
 ### Database
 
@@ -280,7 +314,8 @@ Early experiments in [`prototypes/`](prototypes). They are small proofs of conce
 - [ ] FR-5: show income and expense transaction records
 - [ ] NFR-4: security features (authentication, stored data)
 - [ ] Cross-browser testing (NFR-1) and usability testing (NFR-2)
-- [ ] Add the original Figma design file
+- [x] Add the original Figma design (29 frames in `docs/design/figma/`)
+- [ ] Build the remaining designed screens (home, criteria, request form, my requests, reports, profile)
 - [ ] A hosted demo (for example GitHub Pages)
 
 <p align="right"><a href="#top">↑ back to top</a></p>
